@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ibadol | Abarrotes, frutas y verduras frescas</title>
+<meta name="description" content="Abarrotes, frutas y verduras frescas en Ibadol. Arma tu lista en línea y envíala por WhatsApp: tu despensa completa, sin vueltas.">
+<meta name="theme-color" content="#0C5E3B">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/logo.svg">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="Ibadol">
+<meta property="og:title" content="Ibadol | Abarrotes, frutas y verduras frescas">
+<meta property="og:description" content="Arma tu lista de abarrotes, frutas y verduras y envíala por WhatsApp. Tu despensa completa, sin vueltas.">
+<meta property="og:image" content="https://images.pexels.com/photos/264537/pexels-photo-264537.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200">
+<meta property="og:image:alt" content="Berenjenas, zanahorias, cerezas y plátanos frescos en un puesto">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ibadol | Abarrotes, frutas y verduras frescas">
+<meta name="twitter:description" content="Arma tu lista de abarrotes, frutas y verduras y envíala por WhatsApp.">
+<meta name="twitter:image" content="https://images.pexels.com/photos/264537/pexels-photo-264537.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200">
+
+<!-- La clase "js" activa los estados ocultos de las animaciones: sin JavaScript todo se ve -->
+<script>document.documentElement.classList.add('js');</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Mono:wght@400;500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "GroceryStore",
+  "name": "Ibadol",
+  "description": "Tienda de abarrotes, frutas y verduras. Arma tu lista en línea y envíala por WhatsApp.",
+  "telephone": "+52 999 448 8565",
+  "image": "https://images.pexels.com/photos/264537/pexels-photo-264537.jpeg?auto=compress&cs=tinysrgb&w=1200"
+ }
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"¿Cómo hago mi pedido?","acceptedAnswer":{"@type":"Answer","text":"Arma tu lista en esta página y presiona “Enviar por WhatsApp”. Se abrirá el chat con tu pedido listo y nosotros te respondemos para confirmar."} },
+    {"@type":"Question","name":"¿Siempre hay todo lo de la lista?","acceptedAnswer":{"@type":"Answer","text":"La lista es una guía de lo que puedes pedir. Cuando recibimos tu mensaje te confirmamos qué hay disponible."} },
+    {"@type":"Question","name":"¿Hacen entregas a domicilio?","acceptedAnswer":{"@type":"Answer","text":"Escríbenos por WhatsApp con tu zona y te confirmamos cómo coordinar tu pedido."} },
+    {"@type":"Question","name":"¿Dónde están y qué horario tienen?","acceptedAnswer":{"@type":"Answer","text":"Pídenos la ubicación y el horario por WhatsApp y te los compartimos enseguida."} },
+    {"@type":"Question","name":"¿Puedo pedir algo que no aparece?","acceptedAnswer":{"@type":"Answer","text":"Sí. Escríbelo en el recuadro de notas y te decimos si lo tenemos."} }
+  ]
+}
+</script>
+</head>
+<body class="is-loading">
+
+<!-- Sprite de frutas (no usar display:none: rompería los degradados) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="gT" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FF8A70"/><stop offset=".55" stop-color="#E8361F"/><stop offset="1" stop-color="#A81508"/></radialGradient>
+    <radialGradient id="gN" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFC15A"/><stop offset=".55" stop-color="#F7861A"/><stop offset="1" stop-color="#D9560A"/></radialGradient>
+    <linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3F09A"/><stop offset="1" stop-color="#B7D96A"/></linearGradient>
+  </defs>
+  <symbol id="f-tomate" viewBox="0 0 100 100">
+    <ellipse cx="50" cy="57" rx="40" ry="36" fill="url(#gT)"/>
+    <path d="M50 22L56 30 68 26 62 36 72 42 60 42 50 50 40 42 28 42 38 36 32 26 44 30Z" fill="#3E8E2B"/>
+    <ellipse cx="34" cy="46" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-30 34 46)"/>
+  </symbol>
+  <symbol id="f-naranja" viewBox="0 0 100 100">
+    <circle cx="50" cy="52" r="38" fill="url(#gN)"/>
+    <path d="M52 14c8-6 18-4 22 2-8 6-18 5-22-2z" fill="#3E9B2F"/>
+    <circle cx="36" cy="60" r="1" fill="#C74A08" opacity=".4"/><circle cx="48" cy="68" r="1" fill="#C74A08" opacity=".4"/><circle cx="62" cy="58" r="1" fill="#C74A08" opacity=".4"/><circle cx="58" cy="74" r="1" fill="#C74A08" opacity=".4"/><circle cx="68" cy="46" r="1" fill="#C74A08" opacity=".4"/>
+    <ellipse cx="34" cy="40" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-30 34 40)"/>
+  </symbol>
+  <symbol id="f-naranja-partida" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="46" fill="#F7861A"/>
+    <circle cx="50" cy="50" r="40" fill="#FFE2A8"/>
+    <circle cx="50" cy="50" r="35" fill="#FFB347"/>
+    <g stroke="#FFE2A8" stroke-width="2.2" stroke-linecap="round">
+      <line x1="50" y1="50" x2="85" y2="50"/><line x1="50" y1="50" x2="78.3" y2="70.6"/><line x1="50" y1="50" x2="60.8" y2="83.3"/><line x1="50" y1="50" x2="39.2" y2="83.3"/><line x1="50" y1="50" x2="21.7" y2="70.6"/>
+      <line x1="50" y1="50" x2="15" y2="50"/><line x1="50" y1="50" x2="21.7" y2="29.4"/><line x1="50" y1="50" x2="39.2" y2="16.7"/><line x1="50" y1="50" x2="60.8" y2="16.7"/><line x1="50" y1="50" x2="78.3" y2="29.4"/>
+    </g>
+    <circle cx="50" cy="50" r="3" fill="#FFE2A8"/>
+  </symbol>
+  <symbol id="f-limon-partido" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="38" fill="#7FB82A"/>
+    <circle cx="50" cy="50" r="33" fill="#E4F58A"/>
+    <g stroke="#F6FCD0" stroke-width="2" stroke-linecap="round">
+      <line x1="50" y1="50" x2="80" y2="50"/><line x1="50" y1="50" x2="71.2" y2="71.2"/><line x1="50" y1="50" x2="50" y2="80"/><line x1="50" y1="50" x2="28.8" y2="71.2"/><line x1="50" y1="50" x2="20" y2="50"/><line x1="50" y1="50" x2="28.8" y2="28.8"/><line x1="50" y1="50" x2="50" y2="20"/><line x1="50" y1="50" x2="71.2" y2="28.8"/>
+    </g>
+  </symbol>
+  <symbol id="f-aguacate" viewBox="0 0 100 100">
+    <path d="M50 6C68 6 80 30 80 56 80 80 66 94 50 94 34 94 20 80 20 56 20 30 32 6 50 6Z" fill="#2F5D1E"/>
+    <path d="M50 13C64 13 73 33 73 56 73 76 63 88 50 88 37 88 27 76 27 56 27 33 36 13 50 13Z" fill="url(#gA)"/>
+    <circle cx="50" cy="62" r="14" fill="#7A4A22"/>
+    <ellipse cx="45" cy="57" rx="4" ry="6" fill="#fff" opacity=".3"/>
+  </symbol>
+  <symbol id="f-chile" viewBox="0 0 100 100">
+    <path d="M22 20C14 44 34 78 82 90 88 91 90 86 84 83 52 66 44 40 40 20 38 12 24 12 22 20Z" fill="#D92B1B"/>
+    <path d="M22 20C24 8 40 8 40 20 36 14 28 14 22 20Z" fill="#2F7D2A"/>
+    <path d="M28 30C28 46 38 62 54 72" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".3"/>
+  </symbol>
+  <symbol id="f-zanahoria" viewBox="0 0 100 100">
+    <path d="M30 30C30 22 62 22 66 30L50 94Z" fill="#F2740F"/>
+    <path d="M38 40h16M42 56h10M46 72h6" stroke="#C74A08" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M50 28C44 14 36 12 32 8M50 28C50 12 52 8 54 4M50 28C58 14 66 12 70 8" stroke="#3E9B2F" stroke-width="5" stroke-linecap="round" fill="none"/>
+  </symbol>
+  <symbol id="f-platano" viewBox="0 0 100 100">
+    <path d="M14 34C30 70 64 84 92 62 94 60 94 56 90 57 66 68 40 56 24 28 22 24 12 28 14 34Z" fill="#FFD43B"/>
+    <path d="M24 28C40 56 66 68 90 57" fill="none" stroke="#E5A800" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="15" cy="31" r="3.6" fill="#6B4A1B"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<!-- Cargador -->
+<div class="preloader" id="preloader" role="status" aria-label="Cargando Ibadol">
+  <div class="pre-shutter pre-top"></div>
+  <div class="pre-shutter pre-bot"></div>
+  <div class="pre-center">
+    <div class="pre-ring">
+      <svg class="pre-arc" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(12,94,59,.12)" stroke-width="4"/>
+        <circle id="preArc" cx="60" cy="60" r="54" fill="none" stroke="#14A05B" stroke-width="4" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="339.3" transform="rotate(-90 60 60)"/>
+      </svg>
+      <svg class="pre-icon" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14A05B"/><stop offset="1" stop-color="#0A4A2E"/></linearGradient>
+          <radialGradient id="pbo" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#FFB45C"/><stop offset="1" stop-color="#F26A0F"/></radialGradient>
+        </defs>
+        <rect width="64" height="64" rx="19" fill="url(#pbg)"/>
+        <rect x="26.5" y="28" width="11" height="26" rx="5.5" fill="#FFF8E7"/>
+        <g class="pre-orange"><circle cx="32" cy="17.5" r="7.5" fill="url(#pbo)"/></g>
+        <path class="pre-leaf" d="M33 11c0-4.2 4-6.8 8.2-6.2.2 4.4-3.3 7.4-8.2 6.2z" fill="#C6F23B"/>
+      </svg>
+    </div>
+    <p class="pre-count" id="preCount" aria-hidden="true">000%</p>
+    <p class="pre-msg" id="preMsg">Seleccionando lo más fresco…</p>
+  </div>
+</div>
+
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<!-- Encabezado -->
+<header class="header" id="header">
+  <div class="header-in">
+    <a class="brand" href="#inicio" aria-label="Ibadol, ir al inicio">
+      <img src="assets/logo.svg" alt="" width="36" height="36">
+      <span class="wordmark">Ibad<span class="o">o</span>l</span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#pasillos" data-nav="pasillos">Pasillos</a>
+      <a href="#pedido" data-nav="pedido">Arma tu pedido</a>
+      <a href="#proceso" data-nav="proceso">Cómo funciona</a>
+      <a href="#faq" data-nav="faq">Preguntas</a>
+    </nav>
+    <a class="btn btn-primary btn-sm head-cta" href="#pedido" data-magnetic><span>Quiero mi pedido</span></a>
+    <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <nav aria-label="Menú móvil">
+    <a href="#pasillos" style="--i:0">Pasillos</a>
+    <a href="#pedido" style="--i:1">Arma tu pedido</a>
+    <a href="#proceso" style="--i:2">Cómo funciona</a>
+    <a href="#faq" style="--i:3">Preguntas</a>
+    <a class="btn btn-lima menu-cta" href="#pedido" style="--i:4">Quiero mi pedido</a>
+  </nav>
+</div>
+
+<div class="page">
+<main id="contenido">
+
+<!-- 6.1 HERO -->
+<section class="hero" id="inicio" aria-labelledby="h-hero">
+  <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <span class="corner c-tl mono" aria-hidden="true">IBADOL · SURTIDO 01</span>
+  <span class="corner c-br mono" aria-hidden="true">FRESCO ✓</span>
+  <i class="vf vf-tl" aria-hidden="true"></i><i class="vf vf-tr" aria-hidden="true"></i><i class="vf vf-bl" aria-hidden="true"></i><i class="vf vf-br" aria-hidden="true"></i>
+
+  <div class="hero-in">
+    <div class="hero-copy">
+      <p class="chip-live"><i></i><span>Abarrotes · Frutas · Verduras</span></p>
+      <h1 id="h-hero" class="h1">
+        <span class="mask"><span>Tu despensa,</span></span>
+        <span class="mask"><span>siempre <span class="roller" id="roller"><span class="rw is-on">fresca</span><span class="rw" aria-hidden="true">surtida</span><span class="rw" aria-hidden="true">completa</span><span class="rw" aria-hidden="true">a tu medida</span><svg class="brush" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path id="brushPath" d="M3 8C40 2 80 12 120 6S178 4 197 8" fill="none" stroke="#FF8A1F" stroke-width="5" stroke-linecap="round"/></svg></span>.</span></span>
+      </h1>
+      <p class="lead hero-sub">Ibadol reúne tus abarrotes, frutas y verduras en un solo lugar. Arma tu lista en minutos, mándala por WhatsApp y te confirmamos tu pedido.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#pedido" data-magnetic><span>Quiero armar mi pedido</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn-wa" href="#contacto" data-wa-link data-wa-msg="Hola Ibadol, quiero información." data-magnetic target="_blank" rel="noopener"><svg class="wa-ic" viewBox="0 0 32 32" aria-hidden="true"><use href="#wa-icon"/></svg><span>Hablar por WhatsApp</span></a>
+      </div>
+      <a class="scroll-hint" href="#manifiesto"><span class="mouse" aria-hidden="true"><i></i></span><span class="mono">Desliza y descubre los pasillos</span></a>
+    </div>
+
+    <div class="stage-wrap">
+      <div class="stage" id="stage" aria-hidden="true">
+        <div class="stage-tilt" id="stageTilt">
+          <div class="mesh"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+          <div class="radar"></div>
+
+          <div class="ring r1" style="--dur:40s">
+            <div class="fr" style="--a:20deg;--r:calc(var(--S)*.24);--w:calc(var(--S)*.15);--ping:.44s;--i:0"><div class="up up-cw" style="--dur:40s"><svg class="fruit"><use href="#f-tomate"/></svg><span class="tag mono">TOMATE</span></div></div>
+            <div class="fr" style="--a:140deg;--r:calc(var(--S)*.24);--w:calc(var(--S)*.13);--ping:3.1s;--i:1"><div class="up up-cw" style="--dur:40s"><svg class="fruit"><use href="#f-limon-partido"/></svg><span class="tag mono">LIMÓN</span></div></div>
+            <div class="fr" style="--a:260deg;--r:calc(var(--S)*.24);--w:calc(var(--S)*.13);--ping:5.8s;--i:2"><div class="up up-cw" style="--dur:40s"><svg class="fruit"><use href="#f-chile"/></svg><span class="tag mono">CHILE</span></div></div>
+          </div>
+          <div class="ring r2" style="--dur:64s">
+            <div class="fr" style="--a:60deg;--r:calc(var(--S)*.37);--w:calc(var(--S)*.14);--ping:1.3s;--i:3"><div class="up up-ccw" style="--dur:64s"><svg class="fruit"><use href="#f-aguacate"/></svg><span class="tag mono">AGUACATE</span></div></div>
+            <div class="fr" style="--a:190deg;--r:calc(var(--S)*.37);--w:calc(var(--S)*.14);--ping:4.2s;--i:4"><div class="up up-ccw" style="--dur:64s"><svg class="fruit"><use href="#f-zanahoria"/></svg><span class="tag mono">ZANAHORIA</span></div></div>
+            <div class="fr" style="--a:300deg;--r:calc(var(--S)*.37);--w:calc(var(--S)*.13);--ping:6.7s;--i:5"><div class="up up-ccw" style="--dur:64s"><svg class="fruit"><use href="#f-naranja"/></svg><span class="tag mono">NARANJA</span></div></div>
+          </div>
+          <div class="ring r3" style="--dur:96s">
+            <div class="fr" style="--a:100deg;--r:calc(var(--S)*.49);--w:calc(var(--S)*.15);--ping:2.2s;--i:6"><div class="up up-cw" style="--dur:96s"><svg class="fruit"><use href="#f-platano"/></svg><span class="tag mono">PLÁTANO</span></div></div>
+          </div>
+
+          <div class="core" data-depth="12">
+            <svg class="core-fruit"><use href="#f-naranja-partida"/></svg>
+            <div class="core-card"><img src="assets/logo.svg" alt="" width="64" height="64"></div>
+          </div>
+
+          <div class="gcard g-list" data-depth="26">
+            <p class="mono">Tu lista · 3 productos</p>
+            <ul>
+              <li style="--k:0"><i></i>Jitomate</li>
+              <li style="--k:1"><i></i>Aguacate</li>
+              <li style="--k:2"><i></i>Arroz</li>
+            </ul>
+          </div>
+          <div class="gcard g-chat" data-depth="34">
+            <p>Hola Ibadol, quiero armar mi pedido</p>
+            <span class="typing"><i></i><i></i><i></i></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6.2 MARQUESINA -->
+<section class="marq" aria-label="Lo que ofrece Ibadol">
+  <div class="marq-a" aria-hidden="true">
+    <div class="marq-track m-left"><div class="marq-group"><span>ABARROTES</span><i>✦</i><span>FRUTAS</span><i>✦</i><span>VERDURAS</span><i>✦</i><span>DESPENSA COMPLETA</span><i>✦</i></div><div class="marq-group"><span>ABARROTES</span><i>✦</i><span>FRUTAS</span><i>✦</i><span>VERDURAS</span><i>✦</i><span>DESPENSA COMPLETA</span><i>✦</i></div></div>
+  </div>
+  <div class="marq-b" aria-hidden="true">
+    <div class="marq-track m-right mono"><div class="marq-group"><span>FRESCO</span><i>✦</i><span>SURTIDO</span><i>✦</i><span>CERCANO</span><i>✦</i><span>TU TIENDA DE CONFIANZA</span><i>✦</i></div><div class="marq-group"><span>FRESCO</span><i>✦</i><span>SURTIDO</span><i>✦</i><span>CERCANO</span><i>✦</i><span>TU TIENDA DE CONFIANZA</span><i>✦</i></div></div>
+  </div>
+  <p class="sr-only">Abarrotes, frutas, verduras y despensa completa. Fresco, surtido, cercano: tu tienda de confianza.</p>
+</section>
+
+<!-- 6.3 MANIFIESTO -->
+<section class="mani" id="manifiesto" data-p="sticky" aria-labelledby="h-mani">
+  <div class="mani-sticky">
+    <svg class="mf mf1" data-par="0.2" aria-hidden="true"><use href="#f-tomate"/></svg>
+    <svg class="mf mf2" data-par="-0.15" aria-hidden="true"><use href="#f-limon-partido"/></svg>
+    <svg class="mf mf3" data-par="0.3" aria-hidden="true"><use href="#f-aguacate"/></svg>
+    <svg class="mf mf4" data-par="-0.25" aria-hidden="true"><use href="#f-chile"/></svg>
+    <div class="mani-in">
+      <p class="eyebrow mono" id="h-mani">Nuestra idea</p>
+      <p class="mani-text" id="maniText">Una tienda de barrio no tiene por qué sentirse pequeña. En Ibadol la <b class="hl hl-lima">fruta</b> se escoge con ojo, la <b class="hl hl-mango">verdura</b> se ve fresca y tu <b class="hl hl-hoja">despensa</b> se completa en una sola parada. Tú pides, nosotros lo dejamos listo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6.4 PASILLOS -->
+<section class="pas" id="pasillos" data-p="sticky" aria-labelledby="h-pas">
+  <div class="pas-sticky">
+    <div class="pas-track" id="pasTrack">
+      <div class="pas-intro">
+        <p class="eyebrow mono">Tres pasillos, una sola parada</p>
+        <h2 id="h-pas">Todo lo que tu casa necesita, en tres pasillos.</h2>
+        <p class="note">Los productos son ejemplos de cada pasillo. La disponibilidad se confirma por WhatsApp.</p>
+        <div class="pas-count" aria-hidden="true"><span class="big" id="pasNum">01</span><span class="mono">/03</span></div>
+        <div class="pas-bar" aria-hidden="true"><i></i></div>
+      </div>
+
+      <article class="pas-panel" style="--i:0;--bg:var(--maiz)" data-cat="abarrotes">
+        <div class="pp-text">
+          <span class="ghost" aria-hidden="true">01</span>
+          <p class="mono">Pasillo 01 · Abarrotes</p>
+          <h3>La base de tu cocina.</h3>
+          <p>Arroz, frijol, aceite, pastas, enlatados y todo lo de la alacena que nunca debe faltar en casa.</p>
+          <ul class="chips"><li style="--c:0">Arroz</li><li style="--c:1">Frijol</li><li style="--c:2">Aceite</li><li style="--c:3">Pastas</li><li style="--c:4">Enlatados</li><li style="--c:5">Café</li></ul>
+          <a class="link-arrow" href="#pedido" data-cat-go="abarrotes"><span>Quiero ver abarrotes</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <div class="pp-img" data-cursor="ver">
+          <img src="https://images.pexels.com/photos/16211537/pexels-photo-16211537.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" srcset="https://images.pexels.com/photos/16211537/pexels-photo-16211537.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600 600w, https://images.pexels.com/photos/16211537/pexels-photo-16211537.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900 900w, https://images.pexels.com/photos/16211537/pexels-photo-16211537.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600 1600w" sizes="(min-width:1024px) 40vw, 92vw" width="900" height="600" loading="lazy" decoding="async" style="object-position:40% 50%" alt="Pasillo de abarrotes con latas y enlatados ordenados en repisas">
+        </div>
+      </article>
+
+      <article class="pas-panel" style="--i:1;--bg:var(--durazno)" data-cat="frutas">
+        <div class="pp-text">
+          <span class="ghost" aria-hidden="true">02</span>
+          <p class="mono">Pasillo 02 · Frutas</p>
+          <h3>Dulce, jugosa y a tu antojo.</h3>
+          <p>Plátano, manzana, naranja, aguacate, mango… fruta para el desayuno, el lonche o ese antojo de media tarde.</p>
+          <ul class="chips"><li style="--c:0">Plátano</li><li style="--c:1">Manzana</li><li style="--c:2">Naranja</li><li style="--c:3">Aguacate</li><li style="--c:4">Mango</li><li style="--c:5">Fresa</li></ul>
+          <a class="link-arrow" href="#pedido" data-cat-go="frutas"><span>Quiero ver frutas</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <div class="pp-img" data-cursor="ver">
+          <img src="https://images.pexels.com/photos/264537/pexels-photo-264537.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" srcset="https://images.pexels.com/photos/264537/pexels-photo-264537.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600 600w, https://images.pexels.com/photos/264537/pexels-photo-264537.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900 900w, https://images.pexels.com/photos/264537/pexels-photo-264537.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600 1600w" sizes="(min-width:1024px) 40vw, 92vw" width="900" height="675" loading="lazy" decoding="async" style="object-position:88% 68%" alt="Cerezas y plátanos frescos junto a berenjenas y zanahorias en un puesto de fruta">
+        </div>
+      </article>
+
+      <article class="pas-panel" style="--i:2;--bg:var(--hoja)" data-cat="verduras">
+        <div class="pp-text">
+          <span class="ghost" aria-hidden="true">03</span>
+          <p class="mono">Pasillo 03 · Verduras</p>
+          <h3>El color que tu plato pide.</h3>
+          <p>Jitomate, cebolla, chile, cilantro, zanahoria… lo verde y lo rojo que le da vida a tus guisos.</p>
+          <ul class="chips"><li style="--c:0">Jitomate</li><li style="--c:1">Cebolla</li><li style="--c:2">Chile</li><li style="--c:3">Cilantro</li><li style="--c:4">Zanahoria</li><li style="--c:5">Lechuga</li></ul>
+          <a class="link-arrow" href="#pedido" data-cat-go="verduras"><span>Quiero ver verduras</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <div class="pp-img" data-cursor="ver">
+          <img src="https://images.pexels.com/photos/1435904/pexels-photo-1435904.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" srcset="https://images.pexels.com/photos/1435904/pexels-photo-1435904.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600 600w, https://images.pexels.com/photos/1435904/pexels-photo-1435904.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900 900w, https://images.pexels.com/photos/1435904/pexels-photo-1435904.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600 1600w" sizes="(min-width:1024px) 40vw, 92vw" width="900" height="600" loading="lazy" decoding="async" style="object-position:50% 50%" alt="Jitomates, hongos, chiles y ajos frescos en un puesto de verduras">
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 6.5 IMAGEN QUE SE EXPANDE -->
+<section class="fres" id="frescura" data-p="sticky" aria-labelledby="h-fres">
+  <div class="fres-sticky">
+    <p class="eyebrow mono fres-eyebrow">Frescura que se nota</p>
+    <div class="fres-frame" data-cursor="ver">
+      <img class="fres-img" src="https://images.pexels.com/photos/35206311/pexels-photo-35206311.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" srcset="https://images.pexels.com/photos/35206311/pexels-photo-35206311.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900 900w, https://images.pexels.com/photos/35206311/pexels-photo-35206311.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600 1600w" sizes="100vw" width="1600" height="1067" loading="lazy" decoding="async" style="object-position:50% 40%" alt="Puesto de verduras iluminado de noche con cajas de producto fresco">
+      <div class="fres-shade"></div>
+    </div>
+    <div class="fres-orbit" aria-hidden="true">
+      <span class="fo fo1">Abarrotes</span><span class="fo fo2">Frutas</span><span class="fo fo3">Verduras</span>
+    </div>
+    <div class="fres-text">
+      <h2 id="h-fres">Entra por una cosa. Sal con toda la despensa.</h2>
+      <p>Cuando todo está en un mismo lugar ahorras tiempo, vueltas y antojos sin resolver.</p>
+      <a class="btn btn-lima" href="#pedido" data-magnetic><span>Estoy listo, quiero mi lista</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- 6.6 CONFIGURADOR -->
+<section class="ped" id="pedido" aria-labelledby="h-ped">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <p class="eyebrow mono">Tu lista, tu ritmo</p>
+      <h2 id="h-ped">Arma tu pedido como quien llena el carrito.</h2>
+      <p class="lead">Toca lo que necesitas, ajusta cantidades y envía tu lista directo a nuestro WhatsApp. Te confirmamos qué hay disponible.</p>
+    </header>
+
+    <div class="ped-grid">
+      <div class="ped-main" data-reveal>
+        <div class="tabs" role="tablist" aria-label="Categorías de productos" id="tabs">
+          <span class="tab-ind" id="tabInd" aria-hidden="true"></span>
+          <button class="tab is-on" role="tab" type="button" aria-selected="true" data-tab="todo">Todo</button>
+          <button class="tab" role="tab" type="button" aria-selected="false" data-tab="frutas">Frutas</button>
+          <button class="tab" role="tab" type="button" aria-selected="false" data-tab="verduras">Verduras</button>
+          <button class="tab" role="tab" type="button" aria-selected="false" data-tab="abarrotes">Abarrotes</button>
+        </div>
+        <div class="grid-prod" id="gridProd" role="tabpanel" aria-live="polite"></div>
+        <noscript><p class="note">Para armar tu lista en esta página necesitas activar JavaScript. También puedes <a href="https://wa.me/529994488565?text=Hola%20Ibadol%2C%20quiero%20hacer%20un%20pedido." rel="noopener">escribirnos directo por WhatsApp</a>.</p></noscript>
+        <p class="note">Productos de ejemplo, sin precios. Escríbenos lo que no veas en la lista.</p>
+      </div>
+
+      <aside class="ticket" id="ticket" aria-label="Tu lista de pedido">
+        <div class="ticket-in">
+          <button class="ticket-close" id="ticketClose" type="button" aria-label="Cerrar tu lista"><span aria-hidden="true">✕</span></button>
+          <p class="mono t-head">TU LISTA · IBADOL</p>
+          <p class="t-count"><b id="tCount">0</b> <span id="tCountTxt">productos</span></p>
+          <ul class="t-list" id="tList"></ul>
+          <p class="t-empty" id="tEmpty">Aún no agregas nada. Toca un producto para empezar.</p>
+          <div class="field-s"><label for="tName">Tu nombre</label><input id="tName" type="text" autocomplete="name" placeholder="Ej. Ana"></div>
+          <div class="field-s"><label for="tNotes">¿Algo más? Marca, tamaño, notas…</label><textarea id="tNotes" rows="3" placeholder="Marca, tamaño, notas…"></textarea></div>
+          <button class="btn btn-wa btn-block" id="tSend" type="button" disabled><svg class="wa-ic" viewBox="0 0 32 32" aria-hidden="true"><use href="#wa-icon"/></svg><span id="tSendTxt">Agrega al menos un producto</span></button>
+          <p class="micro" id="tMicro">Se abrirá WhatsApp con tu lista lista para enviar.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <div class="sheet-bg" id="sheetBg"></div>
+  <button class="cart-bar" id="cartBar" type="button" aria-controls="ticket"><span class="mono">Tu lista</span><span><b id="barCount">0</b> productos</span><span class="bar-go">Ver y enviar →</span></button>
+</section>
+
+<!-- 6.7 POR QUÉ IBADOL (BENTO) -->
+<section class="why" id="porque" aria-labelledby="h-why">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <p class="eyebrow mono">Por qué Ibadol</p>
+      <h2 id="h-why">Una tienda de barrio con experiencia de otro nivel.</h2>
+    </header>
+    <div class="bento">
+      <div class="bt bt-a" data-reveal="scale"><div class="bt-in dark" data-tilt>
+        <div class="bt-art">
+          <svg class="rings" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="#FFE9B8" stroke-width="7" stroke-linecap="round" stroke-dasharray="90 224"/><circle cx="60" cy="60" r="36" fill="none" stroke="#FFD3B0" stroke-width="7" stroke-linecap="round" stroke-dasharray="70 156"/><circle cx="60" cy="60" r="22" fill="none" stroke="#D6F2C0" stroke-width="7" stroke-linecap="round" stroke-dasharray="50 88"/></svg>
+          <ul class="checks"><li style="--k:0"><i></i>Abarrotes</li><li style="--k:1"><i></i>Frutas</li><li style="--k:2"><i></i>Verduras</li></ul>
+        </div>
+        <div class="bt-txt"><h3>Todo en una sola parada</h3><p>Abarrotes, frutas y verduras bajo el mismo techo. Menos vueltas, más tiempo para ti.</p></div>
+      </div></div>
+
+      <div class="bt bt-b" data-reveal="scale" style="--d:.08s"><div class="bt-in photo" data-tilt data-cursor="ver">
+        <img src="https://images.pexels.com/photos/8469442/pexels-photo-8469442.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" srcset="https://images.pexels.com/photos/8469442/pexels-photo-8469442.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600 600w, https://images.pexels.com/photos/8469442/pexels-photo-8469442.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900 900w" sizes="(min-width:1024px) 50vw, 92vw" width="900" height="1125" loading="lazy" decoding="async" style="object-position:50% 55%" alt="Jitomates frescos en una caja de madera">
+        <i class="scan" aria-hidden="true"></i>
+        <i class="vf vf-tl" aria-hidden="true"></i><i class="vf vf-tr" aria-hidden="true"></i><i class="vf vf-bl" aria-hidden="true"></i><i class="vf vf-br" aria-hidden="true"></i>
+        <div class="bt-txt"><h3>Fruta y verdura que se escoge con ojo</h3></div>
+      </div></div>
+
+      <div class="bt bt-c" data-reveal="scale" style="--d:.16s"><div class="bt-in mango" data-tilt>
+        <div class="chat-mock" aria-hidden="true">
+          <p class="cm cm-me">Hola, ¿me apartan aguacate y limón?</p>
+          <p class="cm cm-typ"><span class="typing"><i></i><i></i><i></i></span></p>
+          <p class="cm cm-ib">¡Claro! Te confirmo ahora mismo</p>
+        </div>
+        <div class="bt-txt"><h3>Pide por WhatsApp</h3><p>Sin apps ni registros: tu lista llega al chat y ahí lo resolvemos.</p></div>
+      </div></div>
+
+      <div class="bt bt-d" data-reveal="scale" style="--d:.24s"><div class="bt-in lima" data-tilt>
+        <svg class="stopw" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="44" r="28" fill="none" stroke="#0B2A1E" stroke-width="4"/><rect x="34" y="6" width="12" height="6" rx="3" fill="#0B2A1E"/><path d="M40 44V24" stroke="#0B2A1E" stroke-width="4" stroke-linecap="round" class="hand"/><circle cx="40" cy="44" r="3.5" fill="#0B2A1E"/></svg>
+        <div class="bt-txt"><h3>Pide en minutos</h3></div>
+      </div></div>
+
+      <div class="bt bt-e" data-reveal="scale" style="--d:.32s"><div class="bt-in paper" data-tilt>
+        <div class="mini-marq" aria-hidden="true">
+          <div class="mm-row m1"><div class="mm-g"><span>🍅 Jitomate</span><span>🥑 Aguacate</span><span>🍚 Arroz</span><span>🍌 Plátano</span><span>🫘 Frijol</span><span>🥕 Zanahoria</span></div><div class="mm-g"><span>🍅 Jitomate</span><span>🥑 Aguacate</span><span>🍚 Arroz</span><span>🍌 Plátano</span><span>🫘 Frijol</span><span>🥕 Zanahoria</span></div></div>
+          <div class="mm-row m2"><div class="mm-g"><span>🥛 Leche</span><span>🍊 Naranja</span><span>🧅 Cebolla</span><span>☕ Café</span><span>🍋 Limón</span><span>🥚 Huevo</span></div><div class="mm-g"><span>🥛 Leche</span><span>🍊 Naranja</span><span>🧅 Cebolla</span><span>☕ Café</span><span>🍋 Limón</span><span>🥚 Huevo</span></div></div>
+        </div>
+        <div class="bt-txt"><h3>Surtido para tu semana</h3><p>Lo básico y lo que se antoja, siempre a la mano.</p></div>
+      </div></div>
+
+      <div class="bt bt-f" data-reveal="scale" style="--d:.4s"><div class="bt-in verde" data-tilt>
+        <svg class="heart" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 54C14 41 8 30 8 21c0-7 5-12 12-12 5 0 9 3 12 7 3-4 7-7 12-7 7 0 12 5 12 12 0 9-6 20-24 33z" fill="#F6F3EA"/><path d="M33 20c0-4.2 4-6.8 8.2-6.2.2 4.4-3.3 7.4-8.2 6.2z" fill="#C6F23B"/></svg>
+        <div class="bt-txt"><h3>Trato cercano</h3><p>Te atendemos como en la tienda de siempre.</p></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6.8 CÓMO FUNCIONA -->
+<section class="proc" id="proceso" data-p aria-labelledby="h-proc">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <p class="eyebrow mono">Así de fácil</p>
+      <h2 id="h-proc">De tu lista a tu mesa en 4 pasos.</h2>
+    </header>
+    <div class="proc-body" id="procBody">
+      <div class="proc-axis" aria-hidden="true">
+        <svg viewBox="0 0 100 1000" preserveAspectRatio="none">
+          <defs><clipPath id="procClip"><rect id="procRect" x="0" y="0" width="100" height="0"/></clipPath></defs>
+          <path id="procPath" class="p-track" d="M50 0C50 60 62 90 50 150S38 240 50 300S62 390 50 450S38 540 50 600S62 690 50 750S38 840 50 900L50 1000" fill="none" vector-effect="non-scaling-stroke"/>
+          <path class="p-fill" clip-path="url(#procClip)" d="M50 0C50 60 62 90 50 150S38 240 50 300S62 390 50 450S38 540 50 600S62 690 50 750S38 840 50 900L50 1000" fill="none" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <svg class="p-orange" id="procOrange" viewBox="0 0 100 100"><use href="#f-naranja"/></svg>
+      </div>
+      <ol class="steps">
+        <li class="step" data-reveal="left"><span class="num" aria-hidden="true">1</span><div class="step-c"><svg class="mi" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="6" width="30" height="36" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 17l3 3 5-6M16 30l3 3 5-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="mi-draw"/><path d="M28 18h6M28 31h6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><h3>Arma tu lista</h3><p>Elige frutas, verduras y abarrotes con unos cuantos toques.</p></div></li>
+        <li class="step" data-reveal="right"><span class="num" aria-hidden="true">2</span><div class="step-c"><svg class="mi" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 12a6 6 0 016-6h20a6 6 0 016 6v14a6 6 0 01-6 6H22l-9 8v-8h-1a6 6 0 01-4-6z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="17" cy="19" r="2" fill="currentColor" class="mi-dot d1"/><circle cx="24" cy="19" r="2" fill="currentColor" class="mi-dot d2"/><circle cx="31" cy="19" r="2" fill="currentColor" class="mi-dot d3"/></svg><h3>Envíala por WhatsApp</h3><p>Un clic y tu pedido llega directo a nuestro chat.</p></div></li>
+        <li class="step" data-reveal="left"><span class="num" aria-hidden="true">3</span><div class="step-c"><svg class="mi" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 25l7 7 12-14" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" class="mi-draw"/></svg><h3>Te confirmamos</h3><p>Revisamos disponibilidad y te respondemos.</p></div></li>
+        <li class="step" data-reveal="right"><span class="num" aria-hidden="true">4</span><div class="step-c"><svg class="mi" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 18h28l-3 22H13z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M17 18c0-6 3-11 7-11s7 5 7 11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" class="mi-handle"/></svg><h3>Recibe lo tuyo</h3><p>Coordinamos contigo cómo y cuándo.</p></div></li>
+      </ol>
+    </div>
+    <div class="proc-cta" data-reveal>
+      <a class="btn btn-primary" href="#pedido" data-magnetic><span>Quiero empezar mi lista</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- 6.9 GALERÍA -->
+<section class="gal" id="galeria" data-p aria-labelledby="h-gal">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <p class="eyebrow mono">Del puesto a tu mesa</p>
+      <h2 id="h-gal">Se antoja desde aquí.</h2>
+    </header>
+  </div>
+  <div class="g-band">
+    <div class="g-ribbon">
+      <div class="g-row g-r1"><div class="g-loop g-loop-l">
+        <!-- grupo se repite 4 veces por JS -->
+        <div class="g-group">
+          <figure class="gc" data-cursor="ver"><img src="https://images.pexels.com/photos/8469442/pexels-photo-8469442.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600" width="600" height="750" loading="lazy" decoding="async" style="object-position:50% 50%" alt="Jitomates rojos en una caja de madera"><figcaption class="mono">Jitomate</figcaption></figure>
+          <figure class="gc" data-cursor="ver"><img src="https://images.pexels.com/photos/11631746/pexels-photo-11631746.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600" width="600" height="900" loading="lazy" decoding="async" style="object-position:50% 40%" alt="Caja con fruta y verdura fresca vista desde arriba"><figcaption class="mono">La canasta</figcaption></figure>
+          <figure class="gc" data-cursor="ver"><img src="https://images.pexels.com/photos/1435904/pexels-photo-1435904.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600" width="600" height="400" loading="lazy" decoding="async" style="object-position:60% 50%" alt="Jitomates, hongos, chiles y ajos en un puesto"><figcaption class="mono">Verdura</figcaption></figure>
+          <figure class="gc" data-cursor="ver"><img src="https://images.pexels.com/photos/16211537/pexels-photo-16211537.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600" width="600" height="400" loading="lazy" decoding="async" style="object-position:35% 50%" alt="Pasillo de abarrotes con productos enlatados"><figcaption class="mono">Abarrotes</figcaption></figure>
+        </div>
+      </div></div>
+      <div class="g-row g-r2"><div class="g-loop g-loop-r">
+        <div class="g-group">
+          <figure class="gc" data-cursor="ver"><img src="https://images.pexels.com/photos/6653587/pexels-photo-6653587.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600" width="600" height="900" loading="lazy" decoding="async" style="object-position:50% 70%" alt="Mesa con aguacate, brócoli, zanahorias y pan"><figcaption class="mono">Aguacate y más</figcaption></figure>
+          <figure class="gc gc-ill ill-mango" aria-hidden="true"><svg class="fruit"><use href="#f-naranja-partida"/></svg><figcaption class="mono">Cítricos</figcaption></figure>
+          <figure class="gc" data-cursor="ver"><img src="https://images.pexels.com/photos/264537/pexels-photo-264537.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600" width="600" height="450" loading="lazy" decoding="async" style="object-position:30% 50%" alt="Cerezas, plátanos y zanahorias de colores"><figcaption class="mono">Color</figcaption></figure>
+          <figure class="gc gc-ill ill-lima" aria-hidden="true"><svg class="fruit"><use href="#f-aguacate"/></svg><figcaption class="mono">Cremoso</figcaption></figure>
+          <figure class="gc" data-cursor="ver"><img src="https://images.pexels.com/photos/35206311/pexels-photo-35206311.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600" width="600" height="400" loading="lazy" decoding="async" style="object-position:50% 45%" alt="Puesto de verduras iluminado de noche"><figcaption class="mono">Mercado</figcaption></figure>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6.10 PREGUNTAS -->
+<section class="faq" id="faq" aria-labelledby="h-faq">
+  <div class="wrap faq-grid">
+    <div class="faq-side" data-reveal>
+      <p class="eyebrow mono">Resolvemos tus dudas</p>
+      <h2 id="h-faq">Dudas rápidas.</h2>
+      <div class="faq-card">
+        <h3>¿No ves tu duda?</h3>
+        <p>Escríbenos y te respondemos por WhatsApp.</p>
+        <a class="btn btn-ink" href="#contacto" data-wa-link data-wa-msg="Hola Ibadol, tengo una duda." target="_blank" rel="noopener" data-magnetic><span>Escríbenos ahora</span></a>
+      </div>
+    </div>
+    <div class="faq-list" data-reveal>
+      <details name="faq" open><summary><span>¿Cómo hago mi pedido?</span><i class="plus" aria-hidden="true"></i></summary><div class="ans"><div><p>Arma tu lista en esta página y presiona “Enviar por WhatsApp”. Se abrirá el chat con tu pedido listo y nosotros te respondemos para confirmar.</p></div></div></details>
+      <details name="faq"><summary><span>¿Siempre hay todo lo de la lista?</span><i class="plus" aria-hidden="true"></i></summary><div class="ans"><div><p>La lista es una guía de lo que puedes pedir. Cuando recibimos tu mensaje te confirmamos qué hay disponible.</p></div></div></details>
+      <details name="faq"><summary><span>¿Hacen entregas a domicilio?</span><i class="plus" aria-hidden="true"></i></summary><div class="ans"><div><p>Escríbenos por WhatsApp con tu zona y te confirmamos cómo coordinar tu pedido.</p></div></div></details>
+      <details name="faq"><summary><span>¿Dónde están y qué horario tienen?</span><i class="plus" aria-hidden="true"></i></summary><div class="ans"><div><p>Pídenos la ubicación y el horario por WhatsApp y te los compartimos enseguida.</p></div></div></details>
+      <details name="faq"><summary><span>¿Puedo pedir algo que no aparece?</span><i class="plus" aria-hidden="true"></i></summary><div class="ans"><div><p>Sí. Escríbelo en el recuadro de notas y te decimos si lo tenemos.</p></div></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- 6.11 CONTACTO -->
+<section class="cont" id="contacto" data-p aria-labelledby="h-cont">
+  <canvas class="cont-canvas" id="contCanvas" aria-hidden="true"></canvas>
+  <div class="cont-grid-bg" aria-hidden="true"></div>
+  <div class="cont-glow" aria-hidden="true"></div>
+  <div class="cont-giant" aria-hidden="true"><span>IBADOL</span></div>
+  <div class="cont-orbit co1" aria-hidden="true"><svg class="fruit"><use href="#f-tomate"/></svg></div>
+  <div class="cont-orbit co2" aria-hidden="true"><svg class="fruit"><use href="#f-naranja"/></svg></div>
+  <div class="wrap cont-in">
+    <div class="cont-copy" data-reveal>
+      <p class="eyebrow mono">Hablemos</p>
+      <h2 id="h-cont">¿Listo para llenar tu despensa?</h2>
+      <p class="lead">Cuéntanos qué necesitas y te respondemos por WhatsApp.</p>
+      <p class="cont-direct" data-wa-only hidden>O escribe al <a href="#contacto" data-wa-link data-wa-msg="Hola Ibadol, quiero información." target="_blank" rel="noopener" data-wa-phone>+52 999 448 8565</a></p>
+    </div>
+    <form class="cform" id="cform" novalidate data-reveal style="--d:.1s">
+      <div class="ff"><input id="cName" name="nombre" type="text" placeholder=" " autocomplete="name" required aria-describedby="eName"><label for="cName">Nombre</label><p class="err" id="eName" aria-live="polite"></p></div>
+      <div class="ff ff-sel"><select id="cCat" name="categoria" aria-label="¿Qué necesitas?"><option>Abarrotes</option><option>Frutas</option><option>Verduras</option><option selected>Un poco de todo</option></select><label for="cCat">¿Qué necesitas?</label></div>
+      <div class="ff"><textarea id="cMsg" name="mensaje" rows="4" placeholder="Ej. 2 kilos de jitomate, 1 de aguacate…" required aria-describedby="eMsg"></textarea><label for="cMsg">Mensaje</label><p class="err" id="eMsg" aria-live="polite"></p></div>
+      <div class="hp" aria-hidden="true"><label>No llenar este campo <input type="text" name="web" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn btn-lima btn-block" type="submit" id="cSend" data-magnetic><svg class="wa-ic" viewBox="0 0 32 32" aria-hidden="true"><use href="#wa-icon"/></svg><span>Enviar mi mensaje por WhatsApp</span></button>
+      <p class="micro form-note" id="cNote" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- 6.12 PIE -->
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a class="brand brand-light" href="#inicio" aria-label="Ibadol, volver al inicio"><img src="assets/logo.svg" alt="" width="40" height="40"><span class="wordmark">Ibad<span class="o">o</span>l</span></a>
+      <p>Abarrotes, frutas y verduras.</p>
+    </div>
+    <nav class="foot-cols" aria-label="Pie de página">
+      <div><p class="mono">Explora</p><a href="#pasillos">Pasillos</a><a href="#pedido">Arma tu pedido</a><a href="#proceso">Cómo funciona</a><a href="#faq">Preguntas</a></div>
+      <div data-wa-only hidden><p class="mono">Escríbenos</p><a href="#contacto" data-wa-link data-wa-msg="Hola Ibadol, quiero información." target="_blank" rel="noopener" data-wa-phone>WhatsApp</a></div>
+    </nav>
+    <button class="totop" id="toTop" type="button" aria-label="Volver arriba"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="rgba(246,243,234,.2)" stroke-width="3"/><circle id="topArc" cx="24" cy="24" r="21" fill="none" stroke="#C6F23B" stroke-width="3" stroke-linecap="round" stroke-dasharray="131.9" stroke-dashoffset="131.9" transform="rotate(-90 24 24)"/><path d="M24 31V17M17 23l7-7 7 7" fill="none" stroke="#F6F3EA" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+  <p class="copy wrap">© 2026 Ibadol. Todos los derechos reservados.</p>
+</footer>
+</div>
+
+<!-- Botón flotante de WhatsApp -->
+<a class="wa-float" id="waFloat" href="#contacto" data-wa-link data-wa-msg="Hola Ibadol, quiero armar mi pedido." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <span class="wa-tip">¿Armamos tu pedido?</span>
+  <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#wa-icon"/></svg>
+</a>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Ícono WhatsApp -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="wa-icon" viewBox="0 0 32 32"><path fill="currentColor" d="M16.003 3C8.83 3 3 8.83 3 16c0 2.29.6 4.52 1.74 6.49L3 29l6.7-1.7A12.97 12.97 0 0016 29c7.17 0 13-5.83 13-13S23.17 3 16.003 3zm0 23.7c-1.95 0-3.86-.53-5.53-1.52l-.4-.23-3.98 1.01 1.06-3.88-.26-.4A10.66 10.66 0 015.3 16c0-5.9 4.8-10.7 10.7-10.7S26.7 10.1 26.7 16s-4.8 10.7-10.7 10.7zm5.87-8c-.32-.16-1.9-.94-2.2-1.05-.3-.1-.5-.16-.72.16-.22.32-.83 1.05-1.02 1.26-.19.22-.37.24-.7.08-.32-.16-1.35-.5-2.58-1.6-.95-.85-1.6-1.9-1.78-2.22-.19-.32-.02-.5.14-.66.14-.14.32-.37.48-.56.16-.19.21-.32.32-.54.1-.21.05-.4-.03-.56-.08-.16-.72-1.74-.99-2.38-.26-.62-.52-.54-.72-.55h-.62c-.21 0-.56.08-.85.4-.3.32-1.12 1.09-1.12 2.66 0 1.57 1.15 3.08 1.3 3.3.16.21 2.25 3.44 5.46 4.82.76.33 1.36.52 1.82.67.77.24 1.46.2 2.01.12.61-.09 1.9-.78 2.16-1.53.27-.75.27-1.4.19-1.53-.08-.13-.3-.21-.62-.37z"/></symbol>
+</svg>
+
+<script src="script.js" defer></script>
+</body>
+</html>
